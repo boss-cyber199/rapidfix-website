@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RapidFix Mobile Mechanics — Book On-Site Service</title>
+<style>
+:root{
+  --bg1:#121212;
+  --bg2:#1e1e1e;
+  --card:#181818;
+  --accent:#e11d2b;
+  --highlight:#ffcc00;
+  --text:#ffffff;
+  --muted:#bbbbbb;
+  --border:rgba(255,255,255,0.1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+  color:var(--text);
+  background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  padding:28px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:rgba(0,0,0,0.7);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:56px;height:56px;border-radius:10px;
+  background:linear-gradient(135deg,#000,#222);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.6)
+}
+.logo span{font-weight:800;color:var(--accent);font-size:20px}
+h1{margin:0;font-size:20px;color:var(--highlight)}
+.tag{color:var(--muted);font-size:13px}
+
+main{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:28px;
+  padding:20px;
+  max-width:1100px;
+  margin:0 auto;
+}
+@media(max-width:960px){
+  main{grid-template-columns:1fr;padding:18px}
+  aside{order:2}
+  section{order:1}
+}
+
+.hero{
+  background:var(--card);
+  padding:28px;
+  border-radius:14px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.6);
+}
+.slogan{font-size:28px;margin:8px 0 6px;color:var(--highlight)}
+.subtitle{color:var(--muted);font-size:14px}
+.cta-row{display:flex;gap:12px;margin-top:16px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 16px;border-radius:10px;
+  background:var(--accent);color:#fff;font-weight:600;
+  border:none;cursor:pointer;transition:background .3s;
+}
+.btn:hover{background:var(--highlight);color:#000;}
+.services{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.service{
+  background:rgba(0,0,0,0.5);padding:12px;border-radius:10px;
+  border:1px solid var(--border);display:flex;align-items:center;gap:12px;
+}
+.service input{transform:scale(1.2)}
+.service .name{font-weight:600;color:var(--text)}
+.service .price{color:var(--highlight);font-size:13px;margin-left:auto}
+.notes{margin-top:12px;color:var(--muted);font-size:13px}
+
+aside{
+  padding:20px;background:var(--card);
+  border-radius:12px;border:1px solid var(--border);
+  box-shadow:0 6px 20px rgba(0,0,0,0.6);
+}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=tel],textarea,select{
+  width:100%;padding:10px;border-radius:8px;
+  border:1px solid var(--border);background:#000;color:var(--text);
+}
+textarea{min-height:80px}
+.payment-options{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.pay-row{display:flex;gap:8px;align-items:center;color:var(--text)}
+.summary{
+  margin-top:14px;padding:12px;border-radius:10px;
+  background:rgba(255,255,255,0.02);border:1px solid var(--border);
+}
+.sum-line{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:6px;color:var(--highlight)}
+footer{
+  max-width:1100px;margin:18px auto 60px;padding:20px;
+  text-align:center;color:var(--muted);
+  background:rgba(0,0,0,0.7);border-radius:10px
+}
+
+#ai-chat{
+  position:fixed;bottom:20px;right:20px;width:320px;
+  background:rgba(0,0,0,0.85);border:1px solid var(--border);
+  border-radius:12px;display:flex;flex-direction:column;z-index:100;
+}
+#ai-chat-messages{
+  height:250px;overflow-y:auto;padding:10px;
+  display:flex;flex-direction:column;gap:6px;color:var(--text)
+}
+#ai-chat-input{display:flex;border-top:1px solid var(--border)}
+#ai-chat-input input{
+  flex:1;padding:10px;font-size:15px;border:none;
+  background:#121212;color:var(--text);
+}
+#ai-chat-input button{
+  padding:8px 14px;background:var(--accent);
+  border:none;color:#fff;cursor:pointer;
+  transition:background .3s;
+}
+#ai-chat-input button:hover{background:var(--highlight);color:#000;}
+.user-message{text-align:right;color:var(--highlight)}
+.ai-message{text-align:left;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo"><span>RF</span></div>
+    <div>
+      <h1>RapidFix Mobile Mechanics</h1>
+      <div class="tag">We bring the workshop to you. ☎️ #09619941962</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+  <div class="slogan">Book On-Site Service</div>
+  <div class="subtitle">Fast, reliable, and affordable automotive repair at your location.</div>
+
+  <div class="services">
+    <label class="service"><input type="checkbox" value="800"><div class="name">Oil Change</div><div class="price">₱800</div></label>
+    <label class="service"><input type="checkbox" value="1500"><div class="name">Battery Replacement</div><div class="price">₱1,500</div></label>
+    <label class="service"><input type="checkbox" value="1200"><div class="name">Brake Service</div><div class="price">₱1,200</div></label>
+    <label class="service"><input type="checkbox" value="1800"><div class="name">Engine Tune-Up</div><div class="price">₱1,800</div></label>
+    <label class="service"><input type="checkbox" value="900"><div class="name">Tire Replacement</div><div class="price">₱900</div></label>
+    <label class="service"><input type="checkbox" value="700"><div class="name">Tire Patching / Flat Repair</div><div class="price">₱700</div></label>
+    <label class="service"><input type="checkbox" value="2500"><div class="name">Air Conditioning Service</div><div class="price">₱2,500</div></label>
+    <label class="service"><input type="checkbox" value="1600"><div class="name">Radiator Flush & Refill</div><div class="price">₱1,600</div></label>
+    <label class="service"><input type="checkbox" value="1000"><div class="name">Headlight / Taillight Replacement</div><div class="price">₱1,000</div></label>
+    <label class="service"><input type="checkbox" value="2200"><div class="name">Suspension Check & Alignment</div><div class="price">₱2,200</div></label>
+    <label class="service"><input type="checkbox" value="1200"><div class="name">Electrical System Diagnosis</div><div class="price">₱1,200</div></label>
+    <label class="service"><input type="checkbox" value="2000"><div class="name">Full Vehicle Inspection</div><div class="price">₱2,000</div></label>
+  </div>
+
+  <div class="notes">Select all services you need and proceed with your booking form below.</div>
+</section>
+
+
+  <aside>
+    <label>Name</label>
+    <input type="text" id="cust-name" placeholder="Enter your name">
+    <label>Contact Number</label>
+    <input type="tel" id="cust-contact" placeholder="09XXXXXXXXX">
+    <label>Vehicle Details</label>
+    <textarea id="cust-vehicle" placeholder="e.g. Toyota Vios 2018, 1.3L Gas"></textarea>
+
+    <label>Payment Method</label>
+    <select id="payment-method">
+      <option>GCash</option>
+      <option>Bank Transfer</option>
+      <option>Cash On Service</option>
+    </select>
+
+    <div class="payment-options">
+      <h3 style="color:var(--highlight)">Payment Options</h3>
+      <div class="pay-row"><input type="radio" name="payment" id="bank" checked><label for="bank">Bank Transfer - 0233-4465-1423 BDO / 0823-2315-2314 BPI</label></div>
+      <div class="pay-row"><input type="radio" name="payment" id="gcash"><label for="gcash">GCash - 0961 994 1962</label></div>
+      <div class="pay-row"><input type="radio" name="payment" id="maya"><label for="maya">Maya - 0961 994 1962</label></div>
+      <div class="pay-row"><input type="radio" name="payment" id="card"><label for="card">Credit / Debit Card</label></div>
+
+      <div style="margin-top:15px;">
+        <label for="proof" style="display:block;font-size:14px;color:var(--highlight);font-weight:600;margin-bottom:6px;">Upload Proof of Payment</label>
+        <input type="file" id="proof" accept="image/*,.pdf" style="padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);width:100%;">
+        <p id="file-name" class="small" style="margin-top:6px;color:var(--muted)">No file chosen</p>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="sum-line"><span>Subtotal</span><span id="subtotal">₱0</span></div>
+      <div class="sum-line"><span>Service Fee</span><span id="fee">₱200</span></div>
+      <div class="total"><span>Total</span><span id="total">₱200</span></div>
+    </div>
+    <button class="btn" id="book-btn">Confirm Booking</button>
+  </aside>
+</main>
+
+<footer>
+  <div>© 2025 RapidFix Mobile Mechanics — All rights reserved.</div>
+</footer>
+
+<!-- AI Chat -->
+<div id="ai-chat">
+  <div id="ai-chat-messages"></div>
+  <div id="ai-chat-input">
+    <input type="text" id="chat-input" placeholder="Type a message...">
+    <button id="send-btn">Send</button>
+  </div>
+</div>
+
+<script>
+// --- Booking total calculator ---
+const checkboxes = document.querySelectorAll(".service input[type=checkbox]");
+const subtotalEl = document.getElementById("subtotal");
+const totalEl = document.getElementById("total");
+const feeEl = document.getElementById("fee");
+let serviceFee = 200;
+
+function updateTotal() {
+  let subtotal = 0;
+  checkboxes.forEach(c => { if(c.checked) subtotal += parseInt(c.value); });
+  subtotalEl.textContent = "₱" + subtotal.toLocaleString();
+  let total = subtotal + serviceFee;
+  totalEl.textContent = "₱" + total.toLocaleString();
+}
+checkboxes.forEach(c => c.addEventListener("change", updateTotal));
+
+// --- File Upload Display ---
+document.getElementById('proof').addEventListener('change', function(){
+  const fileName = this.files.length ? this.files[0].name : "No file chosen";
+  document.getElementById('file-name').textContent = fileName;
+});
+
+// --- Booking confirmation ---
+document.getElementById("book-btn").onclick = () => {
+  const name = document.getElementById("cust-name").value.trim();
+  const contact = document.getElementById("cust-contact").value.trim();
+  if(!name || !contact) return alert("Please fill in your name and contact number.");
+  alert("Booking confirmed! We'll contact you soon, " + name + ".");
+};
+
+// --- SMART AI Chat ---
+const sendBtn = document.getElementById("send-btn");
+const input = document.getElementById("chat-input");
+const messages = document.getElementById("ai-chat-messages");
+
+function addMessage(text, sender){
+  const msg = document.createElement("div");
+  msg.className = sender === "user" ? "user-message" : "ai-message";
+  msg.textContent = text;
+  messages.appendChild(msg);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function aiRespond(userText){
+  userText = userText.toLowerCase();
+  if(userText.includes("hello") || userText.includes("hi")) return "Hi there! 👋 How can I help you with your car today?";
+  if(userText.includes("book")) return "Sure! Please select your desired services and click 'Confirm Booking' on the right.";
+  if(userText.includes("price") || userText.includes("cost")) return "Our service prices are shown beside each item — select them to calculate your total instantly!";
+  if(userText.includes("contact")) return "You can reach us anytime at 📞 0961 994 1962.";
+  if(userText.includes("payment")) return "We accept GCash, Bank Transfer, Maya, and Cash on Service. You can also upload proof of payment here.";
+  if(userText.includes("thanks")) return "You're very welcome! 🚗💨";
+  return "I'm here to help with bookings, prices, or payments. What would you like to know?";
+}
+
+sendBtn.onclick = () => {
+  const text = input.value.trim();
+  if(!text) return;
+  addMessage(text, "user");
+  input.value = "";
+  setTimeout(()=>{ addMessage(aiRespond(text), "ai"); }, 600);
+};
+</script>
+</body>
+</html>
